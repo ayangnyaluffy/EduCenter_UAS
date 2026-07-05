@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UI/UI DESIGN &amp; - EduCenter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eff1f3",
+            "tertiary": "#051629",
+            "outline-variant": "#c4c6cd",
+            "surface-variant": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#003370",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#004491",
+            "inverse-primary": "#b7c8de",
+            "on-tertiary": "#ffffff",
+            "outline": "#74777d",
+            "on-tertiary-fixed": "#0b1c30",
+            "error": "#ba1a1a",
+            "primary": "#041627",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#0b1d2d",
+            "surface-tint": "#4f6073",
+            "surface-bright": "#f7f9fb",
+            "on-surface": "#191c1e",
+            "primary-fixed": "#d2e4fb",
+            "on-tertiary-container": "#8292aa",
+            "tertiary-container": "#1b2b3f",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-fixed-dim": "#acc7ff",
+            "secondary": "#115cb9",
+            "secondary-container": "#659dfe",
+            "secondary-fixed": "#d7e2ff",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#38485d",
+            "on-secondary-fixed": "#001a40",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#8192a7",
+            "background": "#f7f9fb",
+            "surface-container": "#eceef0",
+            "tertiary-fixed": "#d3e4fe",
+            "surface": "#f7f9fb",
+            "primary-container": "#1a2b3c",
+            "on-primary-fixed-variant": "#38485a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#b7c8e1",
+            "on-surface-variant": "#44474c",
+            "primary-fixed-dim": "#b7c8de",
+            "surface-container-high": "#e6e8ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xs": "4px",
+            "base": "4px",
+            "md": "16px",
+            "sm": "8px",
+            "margin-mobile": "16px",
+            "lg": "24px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "xl": "48px"
+          },
+          "fontFamily": {
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c4c6cd; border-radius: 10px; }
+    .video-aspect { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<div class="flex">
+<!-- Main Content Area -->
+<main class="flex-1 p-md lg:p-lg max-w-[1440px] mx-auto w-full">
+<!-- Breadcrumb & Title -->
+<header class="mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-sm">
+<span class="">Kursus Saya</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-secondary">UI/UX Desing &amp;</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Menguasai UI/UX &amp;</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Modul 1: Optimalisasi Performa Lanjutan</p>
+</div>
+<div class="flex items-center gap-md bg-surface-container px-lg py-sm rounded-xl border border-outline-variant">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progres Pembelajaran</span>
+<div class="flex items-center gap-sm w-48">
+<div class="h-2 flex-1 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+<span class="font-label-md text-label-md text-secondary">65%</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Primary Learning Column (Video & Details) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-lg">
+<!-- Video Player Area -->
+<div class="relative bg-black rounded-xl overflow-hidden video-aspect shadow-2xl group">
+<img alt="Frame video tutorial coding resolusi tinggi menunjukkan kode React bersih di editor VS Code mode gelap." class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1M8CRBp3Z89sHGcL1BU2xA6tL6pb4iGuIorSy-oOvciJfP_5CYGYRWrnqfJKhEoQUagzeiQE62Vj5BSDlQDzxrKp2cTba1VXL02BsQcAmREdyHk2QxYf0UKxNwCSJ1K4MGUt86paMOzVcPZL9QhQQjt-J5mAo9xQLDV99YTCmPv-XKfOV2bAXtrfCwz-k7a0Rrwcp633fxCvy_Lt_RBFSZ5TFWAV6oy-B28Uw5RKbZjOhhJEb1wW7dA"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="h-20 w-20 rounded-full bg-secondary/90 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-xl">
+<span class="material-symbols-outlined text-[48px]" style='font-variation-settings: "FILL" 1;'>play_arrow</span>
+</button>
+</div>
+<!-- Video Controls Overlay -->
+<div class="absolute bottom-0 left-0 right-0 p-lg bg-gradient-to-t from-black/80 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-md text-white">
+<span class="material-symbols-outlined cursor-pointer">pause</span>
+<span class="material-symbols-outlined cursor-pointer">volume_up</span>
+<span class="font-label-sm text-label-sm">12:45 / 24:30</span>
+</div>
+<div class="flex items-center gap-md text-white">
+<span class="material-symbols-outlined cursor-pointer">settings</span>
+<span class="material-symbols-outlined cursor-pointer">fullscreen</span>
+</div>
+</div>
+</div>
+<!-- Lesson Details -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md text-primary">Pelajaran 4.2: Mengimplementasikan Next.js Server Components</h2>
+<button class="flex items-center gap-xs text-secondary font-label-md text-label-md border border-secondary px-md py-sm rounded-lg hover:bg-secondary/5 transition-colors">
+<span class="material-symbols-outlined">download</span>
+                Sumber Daya
+              </button>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md leading-relaxed mb-lg">
+              Dalam sesi ini, kita akan mendalami arsitektur Server Components di Next.js. Kita akan mengeksplorasi bagaimana komponen ini mengurangi ukuran bundle dan meningkatkan TTI (Time to Interactive) dengan memindahkan tugas rendering ke server sambil tetap menjaga pengalaman pengembangan yang mulus dengan React.
+            </p>
+<div class="flex flex-wrap gap-md">
+<div class="flex items-center gap-sm bg-surface-container-high px-md py-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="font-label-sm text-label-sm text-on-surface">Transkrip Pelajaran.pdf</span>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-high px-md py-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary">code</span>
+<span class="font-label-sm text-label-sm text-on-surface">File_Latihan.zip</span>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation for Lessons -->
+<div class="flex items-center justify-between">
+<button class="flex items-center gap-sm text-on-surface-variant font-label-md text-label-md px-lg py-md rounded-xl hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+              Pelajaran Sebelumnya
+            </button>
+<button class="flex items-center gap-sm bg-secondary text-on-secondary font-label-md text-label-md px-xl py-md rounded-xl shadow-md hover:shadow-lg hover:translate-y-[-1px] transition-all">
+              Pelajaran Berikutnya
+              <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Sidebar Column (Course Syllabus) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col h-[740px]">
+<div class="p-lg border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Kurikulum Kursus</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">24 Pelajaran • Total 12j 45m</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-md flex flex-col gap-sm">
+<!-- Module 1 -->
+<div class="mb-md">
+<div class="flex items-center justify-between mb-sm px-sm">
+<span class="font-label-md text-label-md text-primary font-bold">Modul 1: Fondasi</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">100%</span>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-md p-md rounded-lg bg-surface-container-high border border-outline-variant/30 opacity-70">
+<span class="material-symbols-outlined text-secondary" style='font-variation-settings: "FILL" 1;'>check_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">1.1 Pengenalan React Modern</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">15:20</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 4 (Active) -->
+<div>
+<div class="flex items-center justify-between mb-sm px-sm">
+<span class="font-label-md text-label-md text-primary font-bold">Modul 4: Performa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">25%</span>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-md p-md rounded-lg bg-surface-container-high border border-outline-variant/30 opacity-70">
+<span class="material-symbols-outlined text-secondary" style='font-variation-settings: "FILL" 1;'>check_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">4.1 Menganalisis Ukuran Bundle</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">18:45</p>
+</div>
+</div>
+<!-- Current Lesson -->
+<div class="flex items-center gap-md p-md rounded-lg bg-secondary-fixed border border-secondary">
+<span class="material-symbols-outlined text-secondary">play_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">4.2 Next.js Server Components</p>
+<p class="font-label-sm text-label-sm text-secondary">24:30 • Sedang Dipelajari</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">4.3 Streaming dengan Suspense</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">21:10</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">4.4 Optimalisasi Edge Runtime</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">19:25</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg bg-surface-container border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-md bg-white border border-outline-variant py-md rounded-xl font-label-md text-label-md text-primary hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined">forum</span>
+                Komunitas Kursus
+              </button>
+</div>
+</div>
+<!-- Achievement Card -->
+<div class="bg-primary-container text-on-primary-container p-lg rounded-xl flex items-center gap-lg">
+<div class="h-16 w-16 bg-tertiary-fixed text-primary flex items-center justify-center rounded-full shrink-0">
+<span class="material-symbols-outlined text-[32px]">workspace_premium</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold mb-xs">Sertifikasi Profesional</p>
+<p class="font-label-sm text-label-sm text-on-primary-container/80">Selesaikan modul ini untuk membuka Lencana React Lanjutan Anda.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant flex justify-around py-sm px-md z-50">
+<div class="flex flex-col items-center gap-xs text-secondary font-bold">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px]">Belajar</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-[10px]">Modul</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px]">Diskusi</span>
+</div>
+<div class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Pengaturan</span>
+</div>
+</nav>
+<script>
+    document.querySelectorAll('.cursor-pointer').forEach(item => {
+      item.addEventListener('click', function() {
+        this.classList.add('scale-95');
+        setTimeout(() => this.classList.remove('scale-95'), 100);
+      });
+    });
+  </script>
+</body></html>

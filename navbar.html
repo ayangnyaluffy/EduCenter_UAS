@@ -1,0 +1,44 @@
+<!-- navbar.html -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-screen py-lg bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-[280px] shadow-lg z-50">
+    <div class="px-gutter mb-xl">
+        <h1 class="font-headline-md text-headline-md font-bold text-on-primary">EduCenter</h1>
+        <p class="font-body-sm text-body-sm opacity-70">Portal Mahasiswa</p>
+    </div>
+    
+    <nav id="nav-menu" class="flex-grow flex flex-col gap-2">
+        <!-- Link-link di bawah akan otomatis diberi class aktif oleh script di bawah -->
+        <a class="nav-link flex items-center gap-4 py-3 px-md rounded-lg mx-md transition-all" href="dashboard.html" data-page="dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-md text-label-md">Dashboard</span>
+        </a>
+        <a class="nav-link flex items-center gap-4 py-3 px-md rounded-lg mx-md transition-all" href="kursus.html" data-page="kursus">
+            <span class="material-symbols-outlined">school</span>
+            <span class="font-label-md text-label-md">Kursus Saya</span>
+        </a>
+        <a class="nav-link flex items-center gap-4 py-3 px-md rounded-lg mx-md transition-all" href="jadwal.html" data-page="jadwal">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="font-label-md text-label-md">Jadwal</span>
+        </a>
+        <a class="nav-link flex items-center gap-4 py-3 px-md rounded-lg mx-md transition-all" href="tugas.html" data-page="tugas">
+            <span class="material-symbols-outlined">assignment</span>
+            <span class="font-label-md text-label-md">Tugas</span>
+        </a>
+        <a class="nav-link flex items-center gap-4 py-3 px-md rounded-lg mx-md transition-all" href="forum.html" data-page="forum">
+            <span class="material-symbols-outlined">forum</span>
+            <span class="font-label-md text-label-md">Forum Komunitas</span>
+        </a>
+    </nav>
+    <!-- (Bagian bawah bantuan tetap sama) -->
+</aside>
+
+<script>
+    // Script untuk memberi warna aktif berdasarkan URL halaman
+    const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
+    document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('data-page') === currentPage) {
+            link.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        } else {
+            link.classList.add('text-on-primary', 'opacity-80', 'hover:bg-primary-fixed-variant');
+        }
+    });
+</script>

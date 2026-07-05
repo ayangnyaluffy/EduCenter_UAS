@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduCenter - Jadwal Belajar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#004491",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "primary": "#041627",
+                        "outline-variant": "#c4c6cd",
+                        "on-secondary-fixed": "#001a40",
+                        "tertiary-container": "#1b2b3f",
+                        "background": "#f7f9fb",
+                        "tertiary": "#051629",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#38485a",
+                        "outline": "#74777d",
+                        "inverse-surface": "#2d3133",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4f6073",
+                        "primary-fixed": "#d2e4fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#659dfe",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c8de",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#8292aa",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#44474c",
+                        "primary-container": "#1a2b3c",
+                        "on-primary-container": "#8192a7",
+                        "surface-container": "#eceef0",
+                        "on-primary-fixed": "#0b1d2d",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary-container": "#003370",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-primary": "#b7c8de",
+                        "secondary-fixed-dim": "#acc7ff",
+                        "secondary": "#115cb9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] flex flex-col py-lg z-50 bg-surface border-r border-outline-variant">
+<!-- Brand Identity -->
+<div class="px-lg mb-xl">
+<h1 class="text-headline-sm font-headline-sm font-black text-primary uppercase tracking-tighter">EduCenter</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Student Portal</p>
+</div>
+<!-- Navigation Links -->
+<div id="navbar-placeholder"></div>
+
+<!-- 2. Tambahkan script ini di paling bawah file sebelum tag </body> -->
+<script>
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar-placeholder').innerHTML = data;
+    });
+    
+</script>
+<!-- CTA & Footer -->
+<div class="px-md mt-auto space-y-lg">
+<div class="p-lg bg-primary-container rounded-xl">
+<p class="text-on-primary-container font-label-md mb-md">Dapatkan akses penuh ke fitur premium.</p>
+<button class="w-full bg-secondary text-white font-label-md py-md rounded-lg hover:brightness-110 transition-all">Upgrade Plan</button>
+</div>
+<div class="space-y-sm pt-lg border-t border-outline-variant">
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Pengaturan</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-error hover:bg-error-container/20 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Keluar</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center w-full px-lg h-16 sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center flex-1 max-w-xl bg-surface-container-low rounded-full px-md py-xs">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md ml-sm" placeholder="Cari materi atau jadwal..." type="text"/>
+</div>
+<div class="flex items-center gap-md ml-lg">
+<button class="p-md rounded-full hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</button>
+<button class="p-md rounded-full hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-secondary">help</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a university student with a bright, welcoming expression. The lighting is soft and high-key, aligning with a modern corporate academic aesthetic. The background is a clean, minimalist off-white, reflecting a professional learning environment. High resolution and sharp focus on the facial features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2wKXQD3KIrTFVlAGkDZEJr1Q8nsFnMRIG_ukcAPoSJW26XstGEE4DLHDjzMBM2-4aqqMyDtEYwQgg1R-QQkhcw05QT7TQI-GeXfhshBeTWEU_QzNwVNAJqx1vo7AC_9c22yO90ThNEjxNAlTiA3LG9Cq1Jxz0_dxux36I1-TZCbtPEReijOI0p-4CLMwLbvH8KgVeG9fKa7hGNTAqBYcLcZTws49HmONjWbDeayvBa_LCuTajoejJXA"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-lg">
+<!-- Page Header -->
+<div class="mb-lg">
+<h2 class="text-headline-lg font-headline-lg text-primary">Jadwal Belajar</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Pantau jadwal kuliah dan sesi diskusi Anda.</p>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Calendar Section (Bento Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-md">
+<h3 class="text-headline-md font-headline-md text-primary">Juni 2026</h3>
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-container-low rounded">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-xs hover:bg-surface-container-low rounded">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex bg-surface-container-low p-xs rounded-lg">
+<button class="px-md py-xs text-label-sm font-label-md rounded bg-white shadow-sm text-primary">Bulanan</button>
+<button class="px-md py-xs text-label-sm font-label-md text-on-surface-variant hover:text-primary transition-colors">Mingguan</button>
+</div>
+</div>
+<!-- Calendar Grid -->
+<div class="calendar-grid text-center border-t border-l border-outline-variant">
+<!-- Days Header -->
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">MIN</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">SEN</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">SEL</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">RAB</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">KAM</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">JUM</div>
+<div class="py-md bg-surface-container-low border-r border-b border-outline-variant text-label-sm font-label-md text-on-surface-variant">SAB</div>
+<!-- Row 1 -->
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-surface-container-low/30 text-surface-variant">28</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-surface-container-low/30 text-surface-variant">29</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-surface-container-low/30 text-surface-variant">30</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">1</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">2</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">3</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">4</div>
+<!-- Middle Rows abbreviated for layout demonstration -->
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">5</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">6</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">7</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">8</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">9</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">10</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">11</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">12</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">13</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">14</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">15</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">16</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">18</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left">19</div>
+<!-- Specific Week Focused (May 19-25) -->
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">19</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">20</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">21</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">22</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">23</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-secondary/5 relative">
+<span class="font-bold text-secondary">24</span>
+<div class="mt-xs p-xs bg-secondary text-white text-[10px] rounded leading-tight">Live: Advanced React</div>
+</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white relative">
+<span class="font-bold">25</span>
+<div class="mt-xs p-xs bg-error-container text-on-error-container text-[10px] rounded leading-tight border border-error/20">Deadline: UI Design</div>
+</div>
+<!-- Next Row -->
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white relative">
+<span class="font-bold">26</span>
+<div class="mt-xs p-xs bg-tertiary-fixed text-on-tertiary-fixed text-[10px] rounded leading-tight">Diskusi Kelompok</div>
+</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">27</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">28</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">29</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">30</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-white">31</div>
+<div class="h-24 md:h-32 border-r border-b border-outline-variant p-xs text-left bg-surface-container-low/30 text-surface-variant">1</div>
+</div>
+</div>
+<!-- Side Widgets Section -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Jadwal Hari Ini Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-label-md font-label-md text-primary uppercase">Jadwal Hari Ini</h3>
+<span class="text-label-sm font-label-md text-secondary">Jumat, 24 Mei</span>
+</div>
+<div class="space-y-md">
+<!-- Event 1 -->
+<div class="flex gap-md p-md bg-surface-container-low rounded-lg border-l-4 border-secondary">
+<div class="text-center min-w-[50px]">
+<p class="text-label-md font-bold text-primary">09:00</p>
+<p class="text-label-sm text-on-surface-variant">WIB</p>
+</div>
+<div>
+<p class="text-label-md font-bold text-primary">Live Sesi: Advanced React</p>
+<p class="text-body-sm text-on-surface-variant">Bersama Coach Ahmad</p>
+<button class="mt-sm flex items-center gap-xs text-secondary text-label-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+                                        Gabung Sekarang
+                                    </button>
+</div>
+</div>
+<!-- Upcoming -->
+<div class="flex gap-md p-md bg-white border border-outline-variant rounded-lg">
+<div class="text-center min-w-[50px]">
+<p class="text-label-md font-bold text-on-surface-variant">14:00</p>
+<p class="text-label-sm text-on-surface-variant">WIB</p>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface-variant">Persiapan Tugas Akhir</p>
+<p class="text-body-sm text-on-surface-variant">Mandiri</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Jadwal Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+<h3 class="text-label-md font-label-md text-primary uppercase mb-md">Filter Jadwal</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<input checked="" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"/>
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-body-sm text-on-surface">Kuliah &amp; Live Sesi</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<input checked="" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"/>
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="text-body-sm text-on-surface">Deadline Tugas</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<input checked="" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"/>
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-body-sm text-on-surface">Komunitas &amp; Diskusi</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Statistics / Info Card -->
+<div class="relative rounded-xl overflow-hidden h-40 group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A macro close-up of a high-tech academic environment showing a stack of high-quality notebooks, a sleek blue mechanical pencil, and a digital tablet reflecting a calendar application. The lighting is focused and cinematic with professional blue and navy tones. The composition is clean, modern, and evokes a sense of organized productivity and academic excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwegdyuzD26gSbTpyHa2R2btEaLjM2jVHRgi9d5E__YYnbvYw_dMVD2C8s6vIClDfhUbUpvzQjYwlMnbztZTqeln8gDc0NMFbDIf817Zj-JRcdafvU6hLBRTmydYEI204xhFAnylVNh82lNwLVsWZV-fDuC-8oh9CSZrClSNQ7o4ijGL46xMs74au8-X3E00jcWpUxUr0cMoxZvDkO2iOoiyNu0Y7vTOWVUj36Rkls-lHCkqBNP25c7A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent p-lg flex flex-col justify-end">
+<p class="text-white font-bold text-headline-md">3 Agenda</p>
+<p class="text-primary-fixed text-body-sm">Penting minggu ini</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Events List (Bottom Section) -->
+<div class="col-span-12 bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+<h3 class="text-headline-md font-headline-md text-primary mb-lg">Mendatang</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Event Details 1 -->
+<div class="flex flex-col p-lg rounded-xl border border-outline-variant hover:border-secondary hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-md">
+<div class="bg-secondary/10 text-secondary p-sm rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videocam</span>
+</div>
+<span class="px-md py-xs bg-surface-container-low text-on-surface-variant text-label-sm rounded-full">24 Mei</span>
+</div>
+<h4 class="text-label-md font-bold text-primary mb-xs">Live Sesi: Advanced React</h4>
+<p class="text-body-sm text-on-surface-variant mb-md">Pelajari Hooks, Context API, dan optimasi performa dalam aplikasi skala besar.</p>
+<div class="mt-auto flex items-center justify-between pt-md border-t border-outline-variant">
+<span class="text-label-sm font-bold text-secondary">09:00 WIB</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Event Details 2 -->
+<div class="flex flex-col p-lg rounded-xl border border-outline-variant hover:border-error hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-md">
+<div class="bg-error-container text-on-error-container p-sm rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</div>
+<span class="px-md py-xs bg-error-container/30 text-on-error-container text-label-sm rounded-full">25 Mei</span>
+</div>
+<h4 class="text-label-md font-bold text-primary mb-xs">Deadline: Tugas UI Design</h4>
+<p class="text-body-sm text-on-surface-variant mb-md">Pengumpulan prototipe high-fidelity untuk modul aplikasi EduCenter mobile.</p>
+<div class="mt-auto flex items-center justify-between pt-md border-t border-outline-variant">
+<span class="text-label-sm font-bold text-error">23:59 WIB</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-error transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Event Details 3 -->
+<div class="flex flex-col p-lg rounded-xl border border-outline-variant hover:border-primary-container hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-md">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed p-sm rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<span class="px-md py-xs bg-surface-container-low text-on-surface-variant text-label-sm rounded-full">26 Mei</span>
+</div>
+<h4 class="text-label-md font-bold text-primary mb-xs">Diskusi Kelompok</h4>
+<p class="text-body-sm text-on-surface-variant mb-md">Sesi brainstorming rutin dengan tim proyek untuk finalisasi struktur data.</p>
+<div class="mt-auto flex items-center justify-between pt-md border-t border-outline-variant">
+<span class="text-label-sm font-bold text-on-tertiary-container">14:00 WIB</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for calendar items
+        document.querySelectorAll('.calendar-grid > div:not(.bg-surface-container-low)').forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                cell.classList.add('bg-surface-container-lowest');
+            });
+            cell.addEventListener('mouseleave', () => {
+                cell.classList.remove('bg-surface-container-lowest');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.parentElement;
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('ring-2', 'ring-secondary/50', 'bg-white');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('ring-2', 'ring-secondary/50', 'bg-white');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduCenter - Forum Komunitas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#115cb9",
+                    "primary-container": "#1a2b3c",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "on-secondary-container": "#003370",
+                    "on-surface-variant": "#44474c",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#1b2b3f",
+                    "surface-tint": "#4f6073",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "primary": "#041627",
+                    "tertiary": "#051629",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed-dim": "#acc7ff",
+                    "primary-fixed-dim": "#b7c8de",
+                    "on-secondary-fixed-variant": "#004491",
+                    "on-secondary-fixed": "#001a40",
+                    "outline": "#74777d",
+                    "inverse-primary": "#b7c8de",
+                    "surface-container": "#eceef0",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#8292aa",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-container": "#8192a7",
+                    "background": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed": "#d3e4fe",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#d2e4fb",
+                    "outline-variant": "#c4c6cd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed": "#0b1d2d",
+                    "secondary-container": "#659dfe",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "secondary-fixed": "#d7e2ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#38485a",
+                    "surface-dim": "#d8dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-tab-nav { box-shadow: inset 4px 0 0 0 #ffffff; }
+        .thread-card:hover { transform: translateY(-2px); transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<div id="navbar-placeholder"></div>
+
+<!-- 2. Tambahkan script ini di paling bawah file sebelum tag </body> -->
+<script>
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar-placeholder').innerHTML = data;
+    });
+    
+</script>
+<div class="mt-auto px-md py-lg">
+<div class="flex items-center gap-md p-md rounded-xl bg-primary-container">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young adult university student wearing a simple navy blue sweater, looking confident and smiling warmly at the camera. The background is a soft, out-of-focus academic library setting with warm, ambient lighting. High-quality digital photography style with clean, modern aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxVtqSwkW7g_EKvBsuIJxDOLlXOsKc_4OKgMvmqa2mgXaOdQRZuOg2eI_NJma2H_1qZVSLZNHe1KpQvFzVV2GLtXYOpANzVqxbtQUjGP-XbphBYktE53iB_NiJFZLvqduK0VOyBRglq0G-0VWO-j9rXgW4wSCjzygGyCiF1LhCGe4aUVo1R3XECOsaZqEapUzpm0l9kOWRPbSxiJwe7-j7Bp0SCosk3MeMoAu2BVFt262xUQ-XfhzoOg"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-primary truncate">Budi Santoso</p>
+<p class="font-label-sm text-label-sm text-on-primary/50 truncate">Informatika '22</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-lg py-sm sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-lg w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Cari diskusi..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-secondary">EduCenter</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="p-lg grid grid-cols-12 gap-lg max-w-[1280px] mx-auto w-full">
+<!-- Left Column: Discussions -->
+<div class="col-span-8 flex flex-col gap-lg">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Forum Komunitas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Diskusikan topik belajar dan proyek bersama rekan mahasiswa.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-md rounded-lg font-label-md text-label-md flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined">add</span>
+                        Buat Diskusi Baru
+                    </button>
+</div>
+<!-- Filters -->
+<div class="flex border-b border-outline-variant gap-lg">
+<button class="pb-md px-sm border-b-2 border-secondary text-secondary font-label-md text-label-md">Semua Diskusi</button>
+<button class="pb-md px-sm border-b-2 border-transparent text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-all">Populer</button>
+<button class="pb-md px-sm border-b-2 border-transparent text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-all">Terbaru</button>
+<button class="pb-md px-sm border-b-2 border-transparent text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-all">Kursus Saya</button>
+</div>
+<!-- Discussion List -->
+<div class="flex flex-col gap-md">
+<!-- Thread Card 1 -->
+<div class="thread-card bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm cursor-pointer group">
+<div class="flex justify-between items-start mb-md">
+<span class="px-md py-xs bg-secondary-fixed text-on-secondary-fixed-variant rounded-full font-label-sm text-label-sm">Pemrograman</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">2 jam yang lalu</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-sm group-hover:text-secondary transition-colors">Tips Belajar React untuk Pemula dari Dasar</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg line-clamp-2">Halo semuanya! Saya baru saja menyelesaikan proyek pertama saya menggunakan React. Ingin berbagi beberapa sumber daya dan tips yang membantu saya memahami konsep hooks dan state management...</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A close-up profile picture of a young male student with glasses, wearing a neutral grey hoodie, academic setting background, clean professional look, high resolution digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx36Sgy80jkd4IzsuyUWIIU7KZ5sua8s8dvDRjO0SyX1l69rV0h6kcMF_auWENhyYz9azkXrhII7b782UkHXzx6JuWEqd8efVPFu3lWqSaZ2Wy93av2vWChrKt_iaeUxrS5I0eMaobiI6dY35EQFE3bzL0O3Dj6JGMqySZVuoLKah5z8JhfuYAe2Ftx9F58uuiUYkuVEndaiuak2h8eIHmV0KtgHaoYq36Rzd0EZT8pPetalLFpLFWUg"/>
+<span class="font-label-md text-label-md text-on-surface">Andi Wijaya</span>
+</div>
+<div class="flex items-center gap-lg text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-sm text-label-sm">24 Balasan</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+<span class="font-label-sm text-label-sm">56 Suka</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Thread Card 2 -->
+<div class="thread-card bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm cursor-pointer group">
+<div class="flex justify-between items-start mb-md">
+<span class="px-md py-xs bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full font-label-sm text-label-sm">Desain UI/UX</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">5 jam yang lalu</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-sm group-hover:text-secondary transition-colors">Diskusi Proyek Akhir UI/UX: Mencari Inspirasi Case Study</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg line-clamp-2">Sedang mencari ide untuk case study proyek akhir. Apakah lebih baik fokus pada aplikasi mobile health atau e-learning? Mohon masukannya teman-teman desainer!</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A portrait of a creative female university student with a stylish haircut and glasses, wearing a denim jacket. Background is a vibrant creative studio with soft lighting. Professional photographic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS8skiTwyGYqk5IkksbBaCJsI9mULlalDZvOvUMG_fPaYKPvbVbxN6VdM_z8xYKg4WSqZZesCt3L2Iwe7ayJF2w8Sv1gFppNWTTWMylLBjswYvjyoOtZGWLy0kvzVsW2Kfy0znpLpsRQQuqCHaKpZsZPoxuPdSwRaYY_h1Zt9Z-tf2NiCN0JmxUeR3V-JZCFV_21QYszzSXRFYlagxxfOaGhBxjpcvc77SYdAdU-YW5wH-3W7LYKFRcA"/>
+<span class="font-label-md text-label-md text-on-surface">Siti Aminah</span>
+</div>
+<div class="flex items-center gap-lg text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-sm text-label-sm">12 Balasan</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+<span class="font-label-sm text-label-sm">31 Suka</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Thread Card 3 -->
+<div class="thread-card bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm cursor-pointer group">
+<div class="flex justify-between items-start mb-md">
+<span class="px-md py-xs bg-secondary-fixed text-on-secondary-fixed-variant rounded-full font-label-sm text-label-sm">Matematika Diskrit</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Kemarin</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-sm group-hover:text-secondary transition-colors">Bantuan Soal Logika Predikat</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg line-clamp-2">Ada yang bisa bantu menjelaskan langkah-langkah pembuktian validitas argumen pada soal latihan bab 3? Saya agak bingung di bagian aturan penarikan kesimpulan.</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="A casual portrait of a male student looking thoughtful, holding a pen, wearing a navy polo shirt. Minimalist light-filled classroom background. High-quality corporate aesthetic photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ32liGyFoXgrsEAbFeNZ1rO6cyuMLp_D_wqluwjtce4awLnP6PRUApEz6ltixrjkhevwlx6rDTVwLK1dzQGWXdzCBkpQvkA0bWR-cnjT2LXUd3U7YSc9xBl-eNemB-s4eWCJQ45HOXKZN-XaYD3aiwf40RK8xhmyJVvw1CaCdU-vBlPNBValwxkRz0vuBUvJuGIcxn127-8olMbWDSnLuUQFVnzcjmcLRipgai-iP8psI9x7BNjSLZg"/>
+<span class="font-label-md text-label-md text-on-surface">Raka Pratama</span>
+</div>
+<div class="flex items-center gap-lg text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-sm text-label-sm">8 Balasan</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+<span class="font-label-sm text-label-sm">15 Suka</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="col-span-4 flex flex-col gap-lg">
+<!-- Kategori Populer -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-md text-headline-md text-primary mb-md">Kategori Populer</h4>
+<div class="flex flex-wrap gap-sm">
+<a class="px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="#">#Pemrograman</a>
+<a class="px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="#">#DesainUIUX</a>
+<a class="px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="#">#KecerdasanBuatan</a>
+<a class="px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="#">#ManajemenProyek</a>
+<a class="px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="#">#Matematika</a>
+</div>
+</section>
+<!-- Anggota Aktif -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-md text-headline-md text-primary mb-md">Anggota Aktif</h4>
+<div class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-secondary" data-alt="Close-up headshot of a smiling female student with long hair, wearing a white blouse, brightly lit modern university common area background. Professional academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8dmHu0sjSuNJozAkI2F6XjL3sOehkxMpNR2DPKOukzsxxZ6UZTSP7LN5OFvkXgVAwaMXuArm7CHuqQXZ_DAi6kIWQU2YWd_tmMI1ZFTqjmmuVYZ8BU0pnws89oYEXxMKYpW8jvHhCdiAD4XW7pTkxGKq-o-FKm-bSVmJXgxrh62gyBU0xetmlfbILzLZ5NxQM6hXmrZVCuqd94LrESAtKU7Z6fi-NBxsid5Ru_nhH9Gfvuh5SnmUo5Q"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Maya Putri</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Top Contributor</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1.2k pts</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a male engineering student in a lab setting, wearing a polo shirt and safety glasses around his neck. Soft industrial lighting, professional digital photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj3NGvSEcStaZZa21G17DbfEsCXU8EGTevUYMAJG3P6zhfp3XAi0X1C59INEMw7hioBkeH77OpKuWXyAyF-aEqL1BQJj5iPCAD2UyoehSRobrEBqEg5iHQbgGdE40-Tr-Cm2ui2Q9OjQrqBHmXAUIKOxtzDd9ICSdWDn-tL991pxX3UBNDMEL49bjLgwHvqOlEcaVAkkx24Tu0FEI56tHa7KuqjPOXOXTquv1SgLd2u-IEdxH813EEKQ"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Bambang S.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Expert Mentor</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">980 pts</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Detailed headshot of a friendly looking student with a hijab, wearing professional academic attire, soft natural window light, modern campus background. High resolution corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxvq99jVuQFd3_iTJkDiNwmLJVHHRsE4U1GU8sABS1UNgOA3kdeJlaONukMjpWcSbExYJSMuLbW80dfYzwzbQKxQiidyBINTs-5QY0XfFryJ2i-koygngg34Elo88NRV3Wv9CMH-xAm0XYisicn2xfj7CQ1IaQJHnF0A8RHSuEB-n0HaCh8oqY3ldrtBwm_MyRxykpLw8ZvIJ7hTYVkNyBRX4jR_xgaz8Kj8qe53gGjodiMk3jSj2grw"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Dewi Lestari</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active Learner</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">750 pts</span>
+</div>
+</div>
+</section>
+<!-- Aturan Komunitas -->
+<section class="bg-primary text-on-primary p-lg rounded-xl shadow-md">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim">verified_user</span>
+<h4 class="font-headline-md text-headline-md">Aturan Komunitas</h4>
+</div>
+<ul class="flex flex-col gap-sm">
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-[16px] mt-1 text-secondary-fixed-dim">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-primary/80">Saling menghargai sesama anggota forum.</p>
+</li>
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-[16px] mt-1 text-secondary-fixed-dim">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-primary/80">Gunakan bahasa yang sopan dan akademis.</p>
+</li>
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-[16px] mt-1 text-secondary-fixed-dim">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-primary/80">Hindari SPAM atau promosi tidak relevan.</p>
+</li>
+</ul>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile BottomNavBar (Hidden on desktop) -->
+<nav class="flex-grow flex flex-col gap-2">
+    <!-- Link ke Dashboard -->
+    <a class="flex items-center gap-4 py-3 px-md bg-secondary-container text-on-secondary-container rounded-lg mx-md transition-transform active:scale-[0.98]" href="dashboard.html">
+        <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        <span class="font-label-md text-label-md">Dashboard</span>
+    </a>
+
+    <!-- Link ke Kursus Saya -->
+    <a class="flex items-center gap-4 py-3 px-md text-on-primary dark:text-on-primary-container opacity-80 mx-md hover:bg-primary-fixed-variant dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all" href="kursus.html">
+        <span class="material-symbols-outlined" data-icon="school">school</span>
+        <span class="font-label-md text-label-md">Kursus Saya</span>
+    </a>
+
+    <!-- Link ke Jadwal -->
+    <a class="flex items-center gap-4 py-3 px-md text-on-primary dark:text-on-primary-container opacity-80 mx-md hover:bg-primary-fixed-variant dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all" href="jadwal.html">
+        <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+        <span class="font-label-md text-label-md">Jadwal</span>
+    </a>
+
+    <!-- Link ke Tugas -->
+    <a class="flex items-center gap-4 py-3 px-md text-on-primary dark:text-on-primary-container opacity-80 mx-md hover:bg-primary-fixed-variant dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all" href="tugas.html">
+        <span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+        <span class="font-label-md text-label-md">Tugas</span>
+    </a>
+
+    <!-- Link ke Forum -->
+    <a class="flex items-center gap-4 py-3 px-md text-on-primary dark:text-on-primary-container opacity-80 mx-md hover:bg-primary-fixed-variant dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all" href="forum.html">
+        <span class="material-symbols-outlined" data-icon="forum">forum</span>
+        <span class="font-label-md text-label-md">Forum Komunitas</span>
+    </a>
+</nav>
+<script>
+        // Simple search interactivity
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+
+        // Hover effect for thread cards
+        const cards = document.querySelectorAll('.thread-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('border-secondary');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('border-secondary');
+            });
+        });
+    </script>
+</body></html>

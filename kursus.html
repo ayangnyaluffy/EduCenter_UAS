@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kursus Saya - EduCenter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#d2e4fb",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c4c6cd",
+                        "on-tertiary-container": "#8292aa",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c8de",
+                        "secondary": "#115cb9",
+                        "on-primary-container": "#8192a7",
+                        "tertiary": "#051629",
+                        "on-surface-variant": "#44474c",
+                        "on-surface": "#191c1e",
+                        "on-secondary-container": "#003370",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#74777d",
+                        "on-primary-fixed": "#0b1d2d",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-fixed": "#001a40",
+                        "on-primary-fixed-variant": "#38485a",
+                        "surface-bright": "#f7f9fb",
+                        "surface-tint": "#4f6073",
+                        "on-secondary-fixed-variant": "#004491",
+                        "tertiary-container": "#1b2b3f",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#659dfe",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191c1e",
+                        "primary-container": "#1a2b3c",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#d7e2ff",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "inverse-primary": "#b7c8de",
+                        "secondary-fixed-dim": "#acc7ff",
+                        "primary": "#041627",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #115cb9;
+            color: #115cb9;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Shared Component Blueprint) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 bg-primary flex flex-col py-lg px-md overflow-y-auto shadow-xl z-50">
+<div class="flex items-center gap-md mb-xl px-sm">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-white font-bold leading-tight">EduCenter</h1>
+<p class="text-on-primary-container text-label-sm font-label-sm">Student Portal</p>
+</div>
+</div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- 2. Tambahkan script ini di paling bawah file sebelum tag </body> -->
+<script>
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar-placeholder').innerHTML = data;
+    });
+</script>
+
+<div class="mt-auto pt-lg border-t border-primary-container/30">
+<button class="w-full py-md px-lg bg-secondary text-white font-label-md text-label-md rounded-lg shadow-sm hover:bg-secondary/90 transition-all active:scale-95 mb-lg">
+                Upgrade Plan
+            </button>
+<div class="space-y-sm">
+<a class="flex items-center gap-md px-md py-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen">
+<!-- TopNavBar (Shared Component Blueprint) -->
+<header class="w-full h-16 bg-surface-container-lowest flex justify-between items-center px-lg sticky top-0 z-40 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<div class="relative">
+<input class="w-80 h-10 pl-10 pr-md bg-surface-container-low border-none rounded-lg font-body-sm text-body-sm focus:ring-2 focus:ring-secondary/20" placeholder="Cari materi belajar..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[20px]">search</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-xs rounded-lg transition-colors">
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A close-up professional portrait of a young Asian university student with glasses, smiling warmly. The background is a blurred academic library with warm, soft lighting, maintaining a clean and modern educational aesthetic." src="https://i.pinimg.com/736x/12/27/b3/1227b3bb73c212454da96a3098cb1c41.jpg"/>
+<div class="hidden lg:block text-right">
+<p class="font-label-md text-label-md text-on-surface">Anggia Dwi Hikmah</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Mahasiswa</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg max-w-[1280px] mx-auto">
+<!-- Header & Filter -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Materi Saya</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Kelola dan pantau progres pembelajaran Anda secara real-time.</p>
+</div>
+</div>
+<!-- Course Grid (Bento-inspired Layout) -->
+<a href="detail_materi.html?id=1" class="block group">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Course Card 1 -->
+ 
+<div class="glass-card rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A clean and modern UI/UX design workspace visualization. It features a sleek laptop displaying a colorful interface, wireframe sketches on paper, and high-end design tools on a white oak desk. The lighting is bright and natural, coming from a large window, creating a professional and inspiring atmosphere in shades of blue and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASE8Iq1JQNOP2hyK6VWyWdf-38Z3cyXp_3Kz6vxtdNdOi-9J1_YvgPI-Gfis-mt03HV-MuN-jxyrgvWhbo1JkFwgPdLyi9Wq297TstblGY2rrCVM_BuyPRSeMg2ea-8jT-teaj4UpsZEqped-RQi6xQEbujmRKsT-NrLk6lbRdOx_MUuj8d482S4MQqs9_CPrtQwdf8gz_usHw38OQlIJ9YhY4vQjMpiOL5c0q6_ec404nlg8b-ouYOg"/>
+<div class="absolute top-md right-md">
+<span class="bg-secondary/90 text-white px-md py-xs rounded-full font-label-sm text-label-sm backdrop-blur-md">Desain</span>
+</div>
+</div>
+<div class="p-lg flex flex-col h-full">
+<div class="flex items-center gap-xs text-secondary mb-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-sm text-label-sm">Sarah Wijaya</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg leading-tight">UI/UX Design Fundamentals</h3>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progres Belajar</span>
+<span class="font-label-md text-label-md text-secondary">65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mb-lg overflow-hidden">
+<div class="h-full bg-secondary transition-all duration-1000" style="width: 65%;"></div>
+</div>
+<button class="w-full py-md bg-primary text-white font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary-container transition-all active:scale-95">
+                                Lanjutkan Belajar
+                                <span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional high-tech visualization of abstract data patterns and React code structures. Neon blue glowing lines connect nodes in a deep sapphire blue digital space. The visual style is futuristic and minimalist, representing advanced software architecture and development patterns, with subtle bokeh lighting effects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDddRtIWB0HRybKFwfwCJGG_n6bySYaalNPQcHGk_23DrEGiGhmpk4R-XMhhiwpbgzWhYqd-XPP-7FulDfB37td80HW6XHD8VAA30pKYHc8IuZ7JqVyXAxJkuvAYPtyAxrOgIXzmmwNTbtX8OjoYjXOyWGvBldKRMGIkj6rtyuHKFJVenvTjZJ_mX_fkrNIyk1JLy-lkH_vjMXJ4KClIY8iHjqIrL-3Hxmwg8P-fpHimI-20vBC3KzmbQ"/>
+<div class="absolute top-md right-md">
+<span class="bg-secondary/90 text-white px-md py-xs rounded-full font-label-sm text-label-sm backdrop-blur-md">Programming</span>
+</div>
+</div>
+<div class="p-lg flex flex-col h-full">
+<div class="flex items-center gap-xs text-secondary mb-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-sm text-label-sm">Arif Rahman</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg leading-tight">Advanced React Patterns</h3>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progres Belajar</span>
+<span class="font-label-md text-label-md text-secondary">30%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mb-lg overflow-hidden">
+<div class="h-full bg-secondary transition-all duration-1000" style="width: 30%;"></div>
+</div>
+<button class="w-full py-md bg-primary text-white font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary-container transition-all active:scale-95">
+                                Lanjutkan Belajar
+                                <span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist laboratory and data analytics scene. Clear glass test tubes, a modern microscope, and holographic data charts floating in the air. The setting is a pristine white and slate gray research facility. Soft blue accents highlight key data points, conveying a mood of intellectual growth and scientific precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdkou6wQXrw-Rb90ca8b78fTfsxfuEeTS2UciAhm4T2nFeVBnqSImQfgxZDxPmDMEueC2CzG8n_wHod86VBrk1k57OiC6O426lE3DwxXQ-YpVaAy52FDL2mjBm_9kkXKsrt0_22_6THR4d3z65EXJcZOEZ8y2h-hoai9nKTCNyHzSkIy0l597g3UKDPt1Gujy2b5KHzILpy4c2inycafRFXrIxS3mrhuwSAzlVn_sR59MJPPqPbI0Ovg"/>
+<div class="absolute top-md right-md">
+<span class="bg-secondary/90 text-white px-md py-xs rounded-full font-label-sm text-label-sm backdrop-blur-md">Science</span>
+</div>
+</div>
+<div class="p-lg flex flex-col h-full">
+<div class="flex items-center gap-xs text-secondary mb-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-sm text-label-sm">Prof. Hendra</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg leading-tight">Data Science 101</h3>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progres Belajar</span>
+<span class="font-label-md text-label-md text-secondary">88%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mb-lg overflow-hidden">
+<div class="h-full bg-secondary transition-all duration-1000" style="width: 88%;"></div>
+</div>
+<button class="w-full py-md bg-primary text-white font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary-container transition-all active:scale-95">
+                                Lanjutkan Belajar
+                                <span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Course Card 4 - Completed State Example -->
+<div class="glass-card rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="relative h-48 overflow-hidden opacity-75">
+<img class="w-full h-full object-cover grayscale" data-alt="A modern office boardroom with a long polished table, minimalist ergonomic chairs, and a large presentation screen showing business growth charts. The room is bathed in professional morning sunlight. The aesthetic is extremely clean and high-end corporate, dominated by whites, grays, and deep navy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhDcc1EAqqhfpazbRzPwx-uw1ae3aHSqQ9jX-uagL-LX5bYF4ppdfCCOK8gMhH-_UrLASSUQjF-aioa9YPKvk7Q-LjlGb8tqNUb_47mi-o7CzTZ_bA3kaVaztpT7o8XuxftVot65dYO8eNXN6-37g4cLBWyxj6N1WhFmD_YSGMW5IB1GbjuXz7DVSNvHQydLntCAIIQ8neB9aMTvRhrmaZqPTZ-6OZqqN0aWfYy8oM1nrwKAKFq1zSAA"/>
+<div class="absolute inset-0 bg-secondary/10 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm p-md rounded-full shadow-lg">
+<span class="material-symbols-outlined text-secondary text-[32px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<div class="p-lg flex flex-col h-full">
+<div class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-sm text-label-sm">Denny Siregar</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg leading-tight opacity-60">Digital Marketing Strategy</h3>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Selesai</span>
+<span class="font-label-md text-label-md text-green-600">100%</span>
+</div>
+<div class="w-full h-2 bg-green-100 rounded-full mb-lg overflow-hidden">
+<div class="h-full bg-green-500 w-full"></div>
+</div>
+<button class="w-full py-md border border-outline text-on-surface-variant font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-surface-container-low transition-all active:scale-95">
+                                Unduh Sertifikat
+                                <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State Placeholder / Add New Course -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-xl group hover:border-secondary hover:bg-secondary/5 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant group-hover:text-secondary">Eksplor Kursus Baru</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-sm">Temukan materi belajar lainnya yang sesuai minat Anda.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Shared Component Blueprint Logic) -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[24px]">question_answer</span>
+</button>
+<script>
+        // Simple filter interaction logic
+        document.querySelectorAll('nav button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('nav button').forEach(btn => {
+                    btn.classList.remove('active-tab');
+                    btn.classList.add('text-on-surface-variant');
+                });
+                button.classList.add('active-tab');
+                button.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-secondary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-secondary/20');
+        });
+    </script>
+</body></html>

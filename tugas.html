@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portal Mahasiswa - Tugas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#74777d",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c4c6cd",
+                    "primary-fixed-dim": "#b7c8de",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#4f6073",
+                    "surface-container": "#eceef0",
+                    "primary-fixed": "#d2e4fb",
+                    "secondary-fixed-dim": "#acc7ff",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#d7e2ff",
+                    "on-secondary-fixed": "#001a40",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b7c8de",
+                    "on-primary-fixed-variant": "#38485a",
+                    "on-primary-fixed": "#0b1d2d",
+                    "surface-variant": "#e0e3e5",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#44474c",
+                    "on-secondary-fixed-variant": "#004491",
+                    "primary-container": "#1a2b3c",
+                    "on-tertiary-container": "#8292aa",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#041627",
+                    "tertiary-container": "#1b2b3f",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-container": "#659dfe",
+                    "inverse-surface": "#2d3133",
+                    "tertiary": "#051629",
+                    "on-primary-container": "#8192a7",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-container": "#003370",
+                    "on-surface": "#191c1e",
+                    "secondary": "#115cb9",
+                    "on-tertiary-fixed": "#0b1c30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "48px",
+                    "md": "16px",
+                    "base": "4px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar Anchor -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-screen py-lg bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-[280px] shadow-lg z-50">
+<div class="px-gutter mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary">EduCenter</h1>
+<p class="font-body-sm text-body-sm opacity-70">Portal Mahasiswa</p>
+</div>
+<div id="navbar-placeholder"></div>
+
+<!-- 2. Tambahkan script ini di paling bawah file sebelum tag </body> -->
+<script>
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar-placeholder').innerHTML = data;
+    });
+
+</script>
+<div class="px-md mt-auto">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-xl font-label-md text-label-md mb-4 hover:opacity-90 transition-opacity">
+                Bantuan Akademik
+            </button>
+<a class="flex items-center gap-4 py-3 px-md text-on-primary dark:text-on-primary-container opacity-80 hover:bg-primary-fixed-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 left-[280px] w-[calc(100%-280px)] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-md text-headline-md text-primary">Tugas</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative group hidden md:block">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+</div>
+<input class="block w-64 pl-10 pr-3 py-2 border border-outline-variant rounded-full bg-surface-container-low focus:ring-2 focus:ring-secondary focus:border-transparent font-body-sm text-body-sm" placeholder="Cari tugas..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container rounded-full p-2 transition-colors relative group" title="Notifikasi">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container rounded-full p-2 transition-colors group" title="Pengaturan">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-24 px-gutter pb-xl min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-1">Tugas Saya</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 bg-error rounded-full inline-block"></span>
+                    3 tugas perlu segera dikumpulkan
+                </p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low p-1 rounded-xl">
+<button class="px-lg py-2 rounded-lg bg-surface-container-lowest shadow-sm font-label-md text-label-md text-secondary border border-outline-variant/30">Semua Tugas</button>
+<button class="px-lg py-2 rounded-lg hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface-variant">Belum Selesai</button>
+<button class="px-lg py-2 rounded-lg hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface-variant">Selesai</button>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Main Assignment Feed -->
+<div class="col-span-12 lg:col-span-8 space-y-md">
+<!-- Assignment Card 1: Urgent -->
+<div class="glass-card p-lg rounded-xl flex flex-col md:flex-row gap-lg hover:shadow-lg transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="w-16 h-16 rounded-xl bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[32px]">design_services</span>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-between gap-sm mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container bg-secondary/10 px-sm py-xs rounded">Dasar Desain UI/UX</span>
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> Segera Berakhir
+                            </span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Prototipe High-Fidelity: E-Commerce Mobile</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg line-clamp-2">Selesaikan alur checkout dan detail produk menggunakan Figma. Pastikan mengikuti panduan Design System yang telah diberikan di modul 4.</p>
+<div class="flex flex-wrap items-center justify-between gap-lg pt-md border-t border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-label-sm text-label-sm">25 Mei, 23:59 WIB</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">attach_file</span>
+<span class="font-label-sm text-label-sm">2 Lampiran</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-primary/90 active:scale-95 transition-all">Kumpulkan Tugas</button>
+</div>
+</div>
+</div>
+<!-- Assignment Card 2: Normal -->
+<div class="glass-card p-lg rounded-xl flex flex-col md:flex-row gap-lg hover:shadow-lg transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-outline-variant"></div>
+<div class="w-16 h-16 rounded-xl bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[32px]">code</span>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-between gap-sm mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container bg-secondary/10 px-sm py-xs rounded">Pemrograman Web Lanjut</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm">Belum Dikerjakan</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Integrasi API RESTful dengan React</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg line-clamp-2">Buatlah aplikasi dashboard sederhana yang mengambil data dari API publik dan menampilkannya dalam format grid yang responsif.</p>
+<div class="flex flex-wrap items-center justify-between gap-lg pt-md border-t border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-label-sm text-label-sm">30 Mei, 23:59 WIB</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="border border-secondary text-secondary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-secondary/5 active:scale-95 transition-all">Lihat Detail</button>
+<button class="bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md text-label-md hover:bg-primary/90 active:scale-95 transition-all">Kumpulkan</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Notification -->
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center bg-surface-container-low/50">
+<div class="text-center">
+<span class="material-symbols-outlined text-outline-variant text-[48px] mb-2">check_circle</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Bagus! Tidak ada tugas yang terlambat saat ini.</p>
+</div>
+</div>
+</div>
+<!-- Right Sidebar / Summary -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Calendar Widget Summary -->
+<div class="bg-primary text-on-primary p-lg rounded-xl overflow-hidden relative shadow-xl">
+<div class="relative z-10">
+<h5 class="font-headline-md text-headline-md mb-md">Deadline Mendatang</h5>
+<div class="space-y-lg">
+<div class="flex items-start gap-md">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm text-center min-w-[50px]">
+<p class="text-[10px] uppercase font-bold text-secondary-fixed">Mei</p>
+<p class="text-xl font-bold">25</p>
+</div>
+<div>
+<p class="font-label-md text-label-md line-clamp-1">Prototipe High-Fidelity</p>
+<p class="text-xs text-white/70">Desain UI/UX • 23:59 WIB</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm text-center min-w-[50px]">
+<p class="text-[10px] uppercase font-bold text-secondary-fixed">Mei</p>
+<p class="text-xl font-bold">30</p>
+</div>
+<div>
+<p class="font-label-md text-label-md line-clamp-1">Integrasi API RESTful</p>
+<p class="text-xs text-white/70">Pemrograman Web • 23:59 WIB</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm text-center min-w-[50px]">
+<p class="text-[10px] uppercase font-bold text-secondary-fixed">Jun</p>
+<p class="text-xl font-bold">02</p>
+</div>
+<div>
+<p class="font-label-md text-label-md line-clamp-1">Etika Profesi - Esai</p>
+<p class="text-xs text-white/70">Soft Skills • 12:00 WIB</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-xl py-3 bg-white text-primary font-label-md text-label-md rounded-lg hover:bg-blue-50 transition-colors">Lihat Kalender Akademik</button>
+</div>
+</div>
+<!-- Progress Card -->
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h5 class="font-label-md text-label-md text-primary uppercase tracking-wider">Statistik Tugas</h5>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Semester Ini</span>
+<span class="font-label-md text-label-md text-primary">12/15 Selesai</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[80%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-low p-md rounded-lg text-center border border-outline-variant/30">
+<p class="text-2xl font-bold text-primary">84%</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Tingkat Penyelesaian</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg text-center border border-outline-variant/30">
+<p class="text-2xl font-bold text-primary">3.8</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Rata-rata Nilai</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Learning Image -->
+<div class="rounded-xl overflow-hidden relative h-48 group">
+<img alt="Workspace produktif" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5vlG3wVqwMlNZoDW49o9-AJ8OAlXG5o6QOfZw4sEnXIP2IvAbpCh7U8jUnY8gu9GuP30WdNb8fzBaPQr8QxUocyqcgwqX_Vml1grTUv8Ju69NEUPz4A3-aqPyQfMNBJA1I1SuTB4i-zzEbV9z9unhLxAPD8PD4wt6JXbkxQwR9NWDzSLoQjhlgm2U9SwNg8Yx4FVjuTg-iN1Pk9lQxi3fglL2gzkfY8X6qwWwVGXdsdGNUMaq8avlLw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-md">
+<p class="text-white font-label-md text-label-md">Tips: Gunakan teknik Pomodoro untuk menyelesaikan tugas tepat waktu.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick task (Contextual) -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 transition-transform duration-200 z-50 group">
+<span class="material-symbols-outlined text-[28px]">add</span>
+<span class="absolute right-full mr-4 px-3 py-1 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Tambah Tugas Mandiri</span>
+</button>
+<script>
+    // Simple micro-interaction for filter buttons
+    const filters = document.querySelectorAll('.bg-surface-container-low button');
+    filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filters.forEach(b => {
+                b.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-secondary', 'border', 'border-outline-variant/30');
+                b.classList.add('hover:bg-surface-container-high', 'text-on-surface-variant');
+            });
+            btn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-secondary', 'border', 'border-outline-variant/30');
+            btn.classList.remove('hover:bg-surface-container-high', 'text-on-surface-variant');
+        });
+    });
+
+    // Ambient Background Logic
+    document.addEventListener('mousemove', (e) => {
+        const cards = document.querySelectorAll('.glass-card');
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const localX = x - rect.left;
+            const localY = y - rect.top;
+            
+            if (localX > 0 && localX < rect.width && localY > 0 && localY < rect.height) {
+                card.style.background = `radial-gradient(circle at ${localX}px ${localY}px, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 50%)`;
+            } else {
+                card.style.background = `rgba(255, 255, 255, 0.8)`;
+            }
+        });
+    });
+</script>
+</body></html>
